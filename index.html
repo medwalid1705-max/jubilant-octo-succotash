@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="ar">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>متجر التوابل العصري</title>
+
+  <style>
+
+    body {
+
+      font-family: 'Arial', sans-serif;
+
+      margin: 0;
+
+      padding: 0;
+
+      background-color: #fffaf0;
+
+      color: #333;
+
+    }
+
+    header {
+
+      background-color: #ff6f3c;
+
+      color: white;
+
+      text-align: center;
+
+      padding: 20px 0;
+
+    }
+
+    header img {
+
+      height: 60px;
+
+      vertical-align: middle;
+
+    }
+
+    header h1 {
+
+      display: inline-block;
+
+      margin: 0 0 0 10px;
+
+      font-size: 28px;
+
+      vertical-align: middle;
+
+    }
+
+    section {
+
+      max-width: 600px;
+
+      margin: 30px auto;
+
+      padding: 0 20px;
+
+    }
+
+    h2 {
+
+      text-align: center;
+
+      color: #ff6f3c;
+
+      margin-bottom: 20px;
+
+    }
+
+    .package {
+
+      border: 2px solid #ff6f3c;
+
+      border-radius: 12px;
+
+      padding: 15px;
+
+      margin-bottom: 15px;
+
+      text-align: center;
+
+      transition: transform 0.2s;
+
+      cursor: pointer;
+
+      position: relative;
+
+    }
+
+    .package:hover {
+
+      transform: scale(1.05);
+
+      background-color: #fff3e0;
+
+    }
+
+    .package img {
+
+      width: 100px;
+
+      height: 100px;
+
+      object-fit: cover;
+
+      margin-bottom: 10px;
+
+      border-radius: 8px;
+
+    }
+
+    .package h3 {
+
+      margin: 10px 0;
+
+    }
+
+    .package p {
+
+      margin: 5px 0;
+
+      font-weight: bold;
+
+      font-size: 18px;
+
+    }
+
+    .selected-price {
+
+      margin-top: 10px;
+
+      text-align: center;
+
+      font-size: 20px;
+
+      color: #ff6f3c;
+
+      font-weight: bold;
+
+    }
+
+    form {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 15px;
+
+      margin-top: 20px;
+
+    }
+
+    input, select {
+
+      padding: 10px;
+
+      font-size: 16px;
+
+      border-radius: 8px;
+
+      border: 1px solid #ccc;
+
+    }
+
+    button {
+
+      padding: 12px;
+
+      background-color: #ff6f3c;
+
+      color: white;
+
+      font-size: 18px;
+
+      border: none;
+
+      border-radius: 8px;
+
+      cursor: pointer;
+
+      transition: background-color 0.2s;
+
+    }
+
+    button:hover {
+
+      background-color: #ff5320;
+
+    }
+
+    .confirmation {
+
+      text-align: center;
+
+      margin-top: 20px;
+
+      font-size: 18px;
+
+      color: green;
+
+      display: none;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <img src="walid_2000/logo.png" alt="شعار المتجر">
+
+    <h1>متجر التوابل العصري</h1>
+
+  </header>
+
+  <section>
+
+    <h2>اختر باقتك</h2>
+
+    <div class="package" data-price="1900">
+
+      <img src="walid_2000/basic-spices.jpg" alt="التوابل الأساسية">
+
+      <h3>التوابل الأساسية</h3>
+
+      <p>السعر: 1900 DA</p>
+
+    </div>
+
+    <div class="package" data-price="2300">
+
+      <img src="walid_2000/special-spices.jpg" alt="التوابل الخاصة">
+
+      <h3>التوابل الخاصة</h3>
+
+      <p>السعر: 2300 DA</p>
+
+    </div>
+
+    <div class="selected-price" id="selectedPrice"></div>
+
+    <h2>معلومات التوصيل</h2>
+
+    <form id="orderForm">
+
+      <input type="text" id="name" placeholder="الاسم" required>
+
+      <input type="tel" id="phone" placeholder="رقم الهاتف" required>
+
+      
+
+      <select id="state" required>
+
+        <option value="">اختر الولاية</option>
+
+        <option value="أدرار">أدرار</option>
+
+        <option value="الشلف">الشلف</option>
+
+        <option value="الأغواط">الأغواط</option>
+
+        <option value="أم البواقي">أم البواقي</option>
+
+        <option value="باتنة">باتنة</option>
+
+        <option value="بجاية">بجاية</option>
+
+        <option value="بسكرة">بسكرة</option>
+
+        <option value="البليدة">البليدة</option>
+
+        <option value="البويرة">البويرة</option>
+
+        <option value="تمنراست">تمنراست</option>
+
+        <option value="تبسة">تبسة</option>
+
+        <option value="تلمسان">تلمسان</option>
+
+        <option value="تيارت">تيارت</option>
+
+        <option value="تيزي وزو">تيزي وزو</option>
+
+        <option value="الجزائر">الجزائر</option>
+
+        <option value="الجلفة">الجلفة</option>
+
+        <option value="جيجل">جيجل</option>
+
+        <option value="سطيف">سطيف</option>
+
+        <option value="سعيدة">سعيدة</option>
+
+        <option value="سكيكدة">سكيكدة</option>
+
+        <option value="سيدي بلعباس">سيدي بلعباس</option>
+
+        <option value="عنابة">عنابة</option>
+
+        <option value="قالمة">قالمة</option>
+
+        <option value="قسنطينة">قسنطينة</option>
+
+        <option value="المدية">المدية</option>
+
+        <option value="مستغانم">مستغانم</option>
+
+        <option value="المسيلة">المسيلة</option>
+
+        <option value="معسكر">معسكر</option>
+
+        <option value="ورقلة">ورقلة</option>
+
+        <option value="وهران">وهران</option>
+
+        <option value="البيض">البيض</option>
+
+        <option value="إليزي">إليزي</option>
+
+        <option value="برج بوعريريج">برج بوعريريج</option>
+
+        <option value="بشار">بشار</option>
+
+        <option value="تيبازة">تيبازة</option>
+
+        <option value="ميلة">ميلة</option>
+
+        <option value="عين الدفلى">عين الدفلى</option>
+
+        <option value="النعامة">النعامة</option>
+
+        <option value="عين تموشنت">عين تموشنت</option>
+
+        <option value="غرداية">غرداية</option>
+
+        <option value="غليزان">غليزان</option>
+
+      </select>
+
+      <input type="text" id="municipality" placeholder="البلدية" required>
+
+      <button type="submit">تأكيد الطلبية</button>
+
+    </form>
+
+    <div class="confirmation" id="confirmation">
+
+      شكراً لطلبك! سيتم توصيل الطلبية قريباً.
+
+    </div>
+
+  </section>
+
+  <script>
+
+    const packages = document.querySelectorAll('.package');
+
+    const selectedPriceEl = document.getElementById('selectedPrice');
+
+    let selectedPackage = null;
+
+    let selectedPrice = null;
+
+    packages.forEach(pkg => {
+
+      pkg.addEventListener('click', () => {
+
+        packages.forEach(p => p.style.borderColor = '#ff6f3c');
+
+        pkg.style.borderColor = '#ff0000';
+
+        selectedPackage = pkg.querySelector('h3').innerText;
+
+        selectedPrice = pkg.dataset.price;
+
+        selectedPriceEl.textContent = `السعر المحدد: ${selectedPrice} DA`;
+
+      });
+
+    });
+
+    const form = document.getElementById('orderForm');
+
+    const confirmation = document.getElementById('confirmation');
+
+    form.addEventListener('submit', (e) => {
+
+      e.preventDefault();
+
+      if (!selectedPackage) {
+
+        alert('المرجو اختيار باقة أولاً');
+
+        return;
+
+      }
+
+      confirmation.style.display = 'block';
+
+      form.reset();
+
+      selectedPackage = null;
+
+      selectedPrice = null;
+
+      selectedPriceEl.textContent = '';
+
+      packages.forEach(p => p.style.borderColor = '#ff6f3c');
+
+    });
+
+  </script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
